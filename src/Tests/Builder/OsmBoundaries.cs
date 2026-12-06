@@ -59,7 +59,7 @@ public sealed class OsmBoundaries
         {
             var url = string.Format(lookupUrl, backfill.Relation);
             var path = Path.Combine(directory, $"{backfill.Relation}.geojson");
-            await httpCache.ToFileAsync(url, path);
+            await httpCache.ToFileAsync(url, path, staleIfError: true);
 
             var feature = BuildFeature(await File.ReadAllTextAsync(path), backfill);
             if (feature is null)

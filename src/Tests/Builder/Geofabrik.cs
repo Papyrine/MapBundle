@@ -12,7 +12,9 @@ public static class Geofabrik
     {
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "geofabrik-index-v1-nogeom.json");
-        await httpCache.ToFileAsync(indexUrl, path);
+        // staleIfError: if the server can't be reached, fall back to the cached copy restored from
+        // .cache/http rather than failing the whole data build on a network blip.
+        await httpCache.ToFileAsync(indexUrl, path, staleIfError: true);
 
         await using var stream = File.OpenRead(path);
         using var document = await JsonDocument.ParseAsync(stream);

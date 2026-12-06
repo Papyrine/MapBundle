@@ -33,7 +33,7 @@ static class Archives
     {
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, Path.GetFileName(new Uri(url).LocalPath));
-        await httpCache.ToFileAsync(url, path);
+        await httpCache.ToFileAsync(url, path, staleIfError: true);
         return path;
     }
 

@@ -86,7 +86,7 @@ public sealed class NaturalEarth
             var path = Path.Combine(directory, name + component);
             try
             {
-                await httpCache.ToFileAsync(url, path);
+                await httpCache.ToFileAsync(url, path, staleIfError: true);
             }
             catch (HttpRequestException) when (component is ".prj" or ".cpg")
             {
