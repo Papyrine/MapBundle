@@ -4,7 +4,7 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="GeoConvert" Version="2.1.0" />
+    <PackageVersion Include="GeoConvert" Version="3.0.0" />
     <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="18.12.2" />
     <!-- Test/builder only: simplify + geometry ops while preparing OSM data. Not a shipped dependency. -->
     <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
@@ -15,7 +15,7 @@
     <SponsorExemption Include="OpenSource" Message="Open source projects that do not generate revenue are exempt. Voluntary donations and sponsorships are not revenue." MaxTermMonths="12" />
     <PackageVersion Include="Polyfill" Version="12.0.0" />
     <PackageVersion Include="Replicant" Version="3.3.0" />
-    <PackageVersion Include="ProjectFiles" Version="1.8.0" />
+    <PackageVersion Include="ProjectFiles" Version="1.8.1" />
     <PackageVersion Include="TUnit" Version="1.90.6" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="30.0.1" />
     <PackageVersion Include="Verify" Version="33.9.0" />
