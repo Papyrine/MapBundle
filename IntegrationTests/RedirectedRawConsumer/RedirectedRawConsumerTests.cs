@@ -8,7 +8,7 @@ public class RedirectedRawConsumerTests
 {
     // The redirect uses $(MSBuildProjectDirectory)\custom, which lives in the project's source tree,
     // not in AppContext.BaseDirectory (which is bin/<Config>/<TFM>/).
-    static string RedirectRoot => Path.GetFullPath(Path.Combine(ProjectFiles.ProjectDirectory, "custom"));
+    static string RedirectRoot => (ProjectFiles.ProjectDirectory + "custom").FullPath;
     static string RedirectedRegionDirectory => Path.Combine(RedirectRoot, "Monaco");
     static string DefaultRegionDirectory => Path.Combine(AppContext.BaseDirectory, "maps", "Monaco");
 

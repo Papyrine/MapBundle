@@ -66,7 +66,7 @@ public class ConvertedConsumerTests
     // (Config/Tfm vary by how it was built, so we don't hard-code obj/<Config>/<Tfm>/mapbundle).
     static string? FindIntermediateFile(string name)
     {
-        var obj = Path.GetFullPath(Path.Combine(ProjectFiles.ProjectDirectory, "obj"));
+        var obj = (ProjectFiles.ProjectDirectory + "obj").FullPath;
         if (!Directory.Exists(obj))
         {
             return null;
