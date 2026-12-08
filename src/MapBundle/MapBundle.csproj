@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <IsPackable>true</IsPackable>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <Description>Core runtime for MapBundle. Loads bundled map data (borders, cities, waterways) that ships as FlatGeobuf in the MapBundle.World and MapBundle.[Region] packages. Data is derived from OpenStreetMap (© OpenStreetMap contributors, ODbL).</Description>
@@ -15,12 +15,11 @@
     <PackageReference Include="SponsorCheck" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Pulls MapBundle.Build into core's restore graph and orders its build before core packs. Scoped
-       to the net10.0 inner build because the task is single-TFM net10.0 and the net8.0/net9.0 inner
-       builds cannot reference it; that scoping now fails loudly (the pack target below can't build the
-       task) rather than silently if the task's TFM ever changes without this being updated.
+  <!-- Pulls MapBundle.Build into core's restore graph and orders its build before core packs. Core and
+       the task share the net10.0 target, so the reference needs no TFM scoping; if the task's TFM ever
+       moves past core's, restore fails loudly (NU1201) rather than packing without the task.
        ReferenceOutputAssembly=false: it is build-time tooling, not a runtime reference of core. -->
-  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+  <ItemGroup>
     <ProjectReference Include="..\MapBundle.Build\MapBundle.Build.csproj"
                       ReferenceOutputAssembly="false"
                       PrivateAssets="all" />

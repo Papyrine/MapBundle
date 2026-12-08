@@ -173,8 +173,8 @@
     </ItemGroup>
   </Target>
 
-  <!-- Raw-copy path: emit the verbatim FlatGeobuf data with no conversion, task-free so it keeps
-       working under net8/9 SDK hosts (only the ConvertMapData task itself needs net10+). Runs when
+  <!-- Raw-copy path: emit the verbatim FlatGeobuf data with no conversion, task-free so it works
+       under any MSBuild host (only the ConvertMapData task itself needs a .NET 10+ MSBuild). Runs when
        conversion isn't needed; sees @(MapBundleData) post-filter when the consumer set MapBundleLayers
        / MapBundleExcludeLayers. When MapBundleOutputDirectory is set it first <Copy>s the .fgb into
        that directory (the convert path's task writes there itself, so only the raw path needs the

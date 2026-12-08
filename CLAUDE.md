@@ -20,7 +20,8 @@ topology-preserving simplify, reproject and coastline steps.
 
 Two projects:
 
-- **`MapBundle`** (`src/MapBundle/`) — the shipped core library. Multi-targets `net8.0;net9.0;net10.0`.
+- **`MapBundle`** (`src/MapBundle/`) — the shipped core library. Targets `net10.0` only, since GeoConvert 3.x ships no
+  net8.0/net9.0 assets.
   Public API: `Maps.Open()` → `MapCatalog` → `Map` → layer `FeatureCollection`s. Depends on GeoConvert
   only (a public dependency, since its `FeatureCollection` is returned to callers). NetTopologySuite is
   **not** a dependency of this project.
