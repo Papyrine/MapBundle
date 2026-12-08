@@ -22,7 +22,7 @@ public class InvalidLayerNameTests
     [Explicit]
     public async Task Unknown_layer_name_fails_the_build_with_a_clear_error()
     {
-        var root = Path.GetFullPath(Path.Combine(ProjectFiles.SolutionDirectory, "../"));
+        var root = (ProjectFiles.SolutionDirectory + "../").FullPath;
         var project = Path.Combine(root, "IntegrationTests", "InvalidConsumer", "InvalidConsumer.csproj");
         await Assert.That(File.Exists(project))
             .IsTrue()

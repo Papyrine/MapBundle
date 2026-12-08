@@ -19,7 +19,7 @@ public class IntegrationFixture
     [Explicit]
     public async Task BuildMonacoPackage()
     {
-        var root = Path.GetFullPath(Path.Combine(ProjectFiles.SolutionDirectory, "../"));
+        var root = (ProjectFiles.SolutionDirectory + "../").FullPath;
         var nugets = Path.Combine(root, "nugets");
         Directory.CreateDirectory(nugets);
 

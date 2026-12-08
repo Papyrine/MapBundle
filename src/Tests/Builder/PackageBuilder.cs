@@ -52,7 +52,7 @@ public class PackageBuilder
     const string attribution =
         "© OpenStreetMap contributors, ODbL (boundaries via country-levels, land/ocean via osmdata.openstreetmap.de); cities, rivers and lakes made with Natural Earth (public domain).";
 
-    static readonly string root = Path.GetFullPath(Path.Combine(ProjectFiles.SolutionDirectory, "../"));
+    static readonly string root = (ProjectFiles.SolutionDirectory + "../").FullPath;
     // The data packages get their own directory, kept separate from nugets/ (which holds the core
     // MapBundle package and the integration fixture feed). A full build wipes its whole output
     // directory; pointing it here means that wipe can't take out the core package alongside it.

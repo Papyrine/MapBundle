@@ -12,7 +12,7 @@ static class CoreVersion
 
     static string Read()
     {
-        var path = Path.Combine(ProjectFiles.SolutionDirectory, "Directory.Build.props");
+        var path = ProjectFiles.SolutionDirectory + "Directory.Build.props";
         var version = XDocument.Load(path).Descendants("Version").FirstOrDefault()?.Value;
         if (string.IsNullOrWhiteSpace(version))
         {
