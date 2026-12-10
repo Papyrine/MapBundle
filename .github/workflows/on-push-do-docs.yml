@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          global-json-file: global.json
+          dotnet-version: 11.0.101
 
       - name: Run MarkdownSnippets
         shell: bash
