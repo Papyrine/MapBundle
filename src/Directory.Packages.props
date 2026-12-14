@@ -5,7 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="GeoConvert" Version="3.0.0" />
-    <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="18.12.2" />
+    <PackageVersion Include="Microsoft.Build.Utilities.Core" Version="18.13.1" />
     <!-- Test/builder only: simplify + geometry ops while preparing OSM data. Not a shipped dependency. -->
     <PackageVersion Include="NetTopologySuite" Version="2.6.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.194" />
@@ -16,7 +16,7 @@
     <PackageVersion Include="Polyfill" Version="12.0.0" />
     <PackageVersion Include="Replicant" Version="3.3.1" />
     <PackageVersion Include="ProjectFiles" Version="1.8.1" />
-    <PackageVersion Include="TUnit" Version="1.90.6" />
+    <PackageVersion Include="TUnit" Version="1.92.1" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="30.0.1" />
     <PackageVersion Include="Verify" Version="33.9.0" />
     <PackageVersion Include="Verify.TUnit" Version="33.9.0" />
